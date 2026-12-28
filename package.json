@@ -1,6 +1,6 @@
 {
 	"name": "@sidehop/n8n-nodes-sidehop",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Sidehop nodes for n8n: a chat model and a simple prompt node for 40+ open models, 17 of them uncensored.",
 	"license": "MIT",
 	"homepage": "https://sidehop.com/docs/integrations/n8n/",

@@ -65,6 +65,7 @@ Needs an n8n version with AI community nodes (`@n8n/ai-node-sdk`). Tested with n
 
 ## Version history
 
+- **0.1.1**: published from GitHub with npm provenance. No changes to the nodes.
 - **0.1.0**: first version, with the chat model node and the Sidehop node.
 
 ## License
