@@ -1,0 +1,29 @@
+name: Publish
+
+# Publishes to npm when a version tag such as 0.1.1 is pushed, with the
+# provenance statement that n8n asks for. npm trusts this workflow directly, so
+# there is no token to store.
+on:
+  push:
+    tags: ["*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install --global npm@latest
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      # In GitHub Actions this lints, builds and publishes.
+      - run: npm run release

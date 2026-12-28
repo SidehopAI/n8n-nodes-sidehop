@@ -1,0 +1,71 @@
+{
+	"name": "@sidehop/n8n-nodes-sidehop",
+	"version": "0.1.0",
+	"description": "Sidehop nodes for n8n: a chat model and a simple prompt node for 40+ open models, 17 of them uncensored.",
+	"license": "MIT",
+	"homepage": "https://sidehop.com/docs/integrations/n8n/",
+	"author": {
+		"name": "Sidehop",
+		"email": "info@sidehop.com",
+		"url": "https://sidehop.com/"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/SidehopAI/n8n-nodes-sidehop.git"
+	},
+	"bugs": {
+		"url": "https://github.com/SidehopAI/n8n-nodes-sidehop/issues"
+	},
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"sidehop",
+		"llm",
+		"ai",
+		"chat-model",
+		"uncensored",
+		"openai-compatible"
+	],
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "npm run build && node --test test/*.test.mjs",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo",
+		"!dist/package.json"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"aiNodeSdkVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/SidehopApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/LmChatSidehop/LmChatSidehop.node.js",
+			"dist/nodes/Sidehop/Sidehop.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/ai-node-sdk": "1.7.4",
+		"@n8n/node-cli": "1.7.4",
+		"eslint": "9.32.0",
+		"n8n-workflow": "*",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"@n8n/ai-node-sdk": "*",
+		"n8n-workflow": "*"
+	}
+}
